@@ -1,7 +1,4 @@
 <?php
-/**
- * Migration: Seed permissions for appointment module
- */
 return new class {
     public function up(\PDO $pdo): void
     {

@@ -1,9 +1,5 @@
 <?php
-/**
- * Slot Management Routes
- */
 
-// Public: List available slots
 $router->get('/' . $moduleSlug . '/slots', function () use ($auth, $pdo, $base, $modulePath, $moduleSlug) {
     if (!$auth->isLoggedIn()) {
         header('Location: /login');

@@ -1,9 +1,4 @@
 <?php
-/**
- * Booking Routes - User Flow
- */
-
-// Show available slots to book
 $router->get('/' . $moduleSlug . '/book', function () use ($auth, $pdo, $base, $modulePath, $moduleSlug) {
     if (!$auth->isLoggedIn()) {
         header('Location: /login');

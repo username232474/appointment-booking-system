@@ -1,8 +1,8 @@
 # Changelog - Appointment Booking System
 
-## [1.0.0] - 2026-03-22
+# [1.0.0] - 2026-03-22
 
-### Added
+# Added
 
 - Initial module release
 - Database tables: lnt_appointment_slots, lnt_appointment_bookings
@@ -14,7 +14,7 @@
 - Responsive UI using C2 components
 - Auto-migrations on module enable/update
 
-### Technical Details
+# Technical Details
 
 - Follows LNT Framework v2 standards
 - Uses PermissionRegistry for access control

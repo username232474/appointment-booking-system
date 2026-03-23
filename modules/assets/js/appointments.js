@@ -1,13 +1,6 @@
-/**
- * Appointment Booking Module JavaScript
- * Handles interactive features like confirmations, modals, and AJAX
- */
-
-// Wait for DOM to be fully loaded
 document.addEventListener("DOMContentLoaded", function () {
-  // ============================================
   // 1. Confirm Dialog for Destructive Actions
-  // ============================================
+
   const cancelButtons = document.querySelectorAll(
     ".cancel-booking-btn, .delete-slot-btn",
   );
@@ -22,9 +15,8 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   });
 
-  // ============================================
   // 2. Date Range Picker Helper
-  // ============================================
+
   const dateInputs = document.querySelectorAll('input[type="date"]');
   dateInputs.forEach((input) => {
     // Set min date to today for booking forms
@@ -37,9 +29,8 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   });
 
-  // ============================================
   // 3. Form Validation
-  // ============================================
+
   const bookingForms = document.querySelectorAll(".booking-form");
   bookingForms.forEach((form) => {
     form.addEventListener("submit", function (e) {
@@ -57,9 +48,8 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   });
 
-  // ============================================
   // 4. Filter Form Auto-Submit
-  // ============================================
+
   const filterSelects = document.querySelectorAll(".filter-auto-submit");
   filterSelects.forEach((select) => {
     select.addEventListener("change", function () {
@@ -67,9 +57,8 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   });
 
-  // ============================================
   // 5. Date Navigation (Previous/Next)
-  // ============================================
+
   const dateNavLinks = document.querySelectorAll(".date-nav");
   dateNavLinks.forEach((link) => {
     link.addEventListener("click", function (e) {
@@ -82,9 +71,8 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   });
 
-  // ============================================
   // 6. Quick Copy Booking Link (for admins)
-  // ============================================
+
   const copyLinkButtons = document.querySelectorAll(".copy-booking-link");
   copyLinkButtons.forEach((button) => {
     button.addEventListener("click", function () {
@@ -105,9 +93,8 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   });
 
-  // ============================================
   // 7. Search Filter Debouncing (if search exists)
-  // ============================================
+
   const searchInput = document.querySelector(".search-input");
   if (searchInput) {
     let timeout;
@@ -119,9 +106,8 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  // ============================================
   // 8. Modal Functions (if using modals)
-  // ============================================
+
   window.openModal = function (modalId) {
     const modal = document.getElementById(modalId);
     if (modal) {
@@ -158,9 +144,8 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   });
 
-  // ============================================
   // 9. Status Filter Badge Click
-  // ============================================
+
   const statusBadges = document.querySelectorAll(".status-filter");
   statusBadges.forEach((badge) => {
     badge.addEventListener("click", function () {
@@ -173,9 +158,8 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   });
 
-  // ============================================
   // 10. Auto-refresh for schedule page (optional)
-  // ============================================
+
   const scheduleContainer = document.querySelector(".schedule-container");
   if (
     scheduleContainer &&
@@ -197,9 +181,8 @@ document.addEventListener("DOMContentLoaded", function () {
     }, 30000); // Refresh every 30 seconds
   }
 
-  // ============================================
   // 11. Tooltip Initialization
-  // ============================================
+
   const tooltipElements = document.querySelectorAll("[data-tooltip]");
   tooltipElements.forEach((element) => {
     element.addEventListener("mouseenter", function (e) {
@@ -218,13 +201,8 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 });
 
-// ============================================
 // Helper Functions for AJAX (if needed)
-// ============================================
 
-/**
- * Generic AJAX POST request with CSRF protection
- */
 function postJSON(url, data, callback) {
   const csrfToken =
     document.querySelector('input[name="csrf_token"]')?.value || "";
@@ -246,9 +224,6 @@ function postJSON(url, data, callback) {
     });
 }
 
-/**
- * Format date for display
- */
 function formatDate(dateString) {
   const date = new Date(dateString);
   return date.toLocaleDateString("en-US", {
@@ -259,16 +234,10 @@ function formatDate(dateString) {
   });
 }
 
-/**
- * Format time for display
- */
 function formatTime(timeString) {
   return timeString.substring(0, 5);
 }
 
-/**
- * Get status badge class
- */
 function getStatusClass(status) {
   const classes = {
     pending: "c2-badge-warning",
@@ -280,9 +249,6 @@ function getStatusClass(status) {
   return classes[status] || "c2-badge-secondary";
 }
 
-/**
- * Show notification (if using core notification system)
- */
 function showNotification(message, type = "info") {
   const notification = document.createElement("div");
   notification.className = `c2-notification c2-notification-${type}`;

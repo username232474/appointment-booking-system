@@ -1,13 +1,5 @@
 <?php
-/**
- * Status Badge Partial
- * Usage: require $modulePath . '/views/partials/status-badge.php';
- * Variables needed: $status (string)
- * 
- * Available statuses: pending, approved, rejected, completed, cancelled
- */
 
-// Map status to display name and color
 $statusMap = [
     'pending' => [
         'label' => 'Pending',

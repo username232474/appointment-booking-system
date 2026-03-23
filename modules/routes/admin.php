@@ -1,9 +1,5 @@
 <?php
-/**
- * Admin Routes - Approval, Schedule
- */
 
-// List all bookings
 $router->get('/' . $moduleSlug . '/admin/bookings', function () use ($auth, $pdo, $base, $modulePath, $moduleSlug) {
     if (!$auth->isLoggedIn() || !$auth->hasPermission($moduleSlug . '.approve')) {
         http_response_code(403);

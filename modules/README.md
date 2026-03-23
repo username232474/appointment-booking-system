@@ -1,36 +1,30 @@
 # Appointment Booking Module
 
-**Module slug:** `appointments`  
-**Version:** 1.0.0  
-**Min core version:** 2.0.0
+Module slug: `appointments`  
+Version:** 1.0.0  
+Min core version:** 2.0.0
 
----
-
-## Overview
+# Overview
 
 The Appointment Booking module allows users to browse available time slots and book appointments (e.g. consultation sessions). Administrators manage slot availability and handle booking approvals.
 
----
+# Features
 
-## Features
-
-### User Features
+# User Features
 
 - View available future appointment slots
 - Book a slot (creates a pending booking)
 - View personal booking history with status
 - Cancel own pending or approved bookings
 
-### Admin Features
+# Admin Features
 
 - Create, edit, and deactivate time slots
 - Approve, reject, complete, or cancel bookings
 - View the daily schedule (all slots + bookings for a chosen date)
 - Filter bookings by date and status
 
----
-
-## Permissions
+# Permissions
 
 | Permission                    | Description                         |
 | ----------------------------- | ----------------------------------- |
@@ -42,11 +36,9 @@ The Appointment Booking module allows users to browse available time slots and b
 | `appointments.mark_completed` | Mark bookings as completed          |
 | `appointments.view_schedule`  | View the daily schedule             |
 
----
+# Routes
 
-## Routes
-
-### User Routes
+# User Routes
 
 | Method | Path                            | Description                            |
 | ------ | ------------------------------- | -------------------------------------- |
@@ -57,7 +49,7 @@ The Appointment Booking module allows users to browse available time slots and b
 | GET    | `/appointments/my-appointments` | User's booking history                 |
 | POST   | `/appointments/cancel/{id}`     | Cancel own booking                     |
 
-### Admin Routes
+# Admin Routes
 
 | Method | Path                                    | Description                 |
 | ------ | --------------------------------------- | --------------------------- |
@@ -73,16 +65,14 @@ The Appointment Booking module allows users to browse available time slots and b
 | POST   | `/appointments/admin/complete/{id}`     | Mark completed              |
 | GET    | `/appointments/admin/schedule`          | Daily schedule view         |
 
----
-
-## Database Tables
+# Database Tables
 
 | Table                      | Description                            |
 | -------------------------- | -------------------------------------- |
 | `lnt_appointment_slots`    | Available time slots created by admins |
 | `lnt_appointment_bookings` | User bookings with status tracking     |
 
-### lnt_appointment_slots
+# lnt_appointment_slots
 
 | Column             | Type       | Description                            |
 | ------------------ | ---------- | -------------------------------------- |
@@ -96,7 +86,7 @@ The Appointment Booking module allows users to browse available time slots and b
 | created_at         | DATETIME   | Creation timestamp                     |
 | updated_at         | DATETIME   | Last update timestamp                  |
 
-### lnt_appointment_bookings
+# lnt_appointment_bookings
 
 | Column              | Type        | Description                                   |
 | ------------------- | ----------- | --------------------------------------------- |
@@ -111,18 +101,16 @@ The Appointment Booking module allows users to browse available time slots and b
 | created_at          | DATETIME    | Creation timestamp                            |
 | updated_at          | DATETIME    | Last update timestamp                         |
 
----
-
-## Business Rules
+# Business Rules
 
 - `start_time` must be strictly less than `end_time` for every slot
 - Slot availability = `capacity - count(approved bookings)`
 - A user cannot have two active (non-cancelled, non-rejected) bookings for the same slot
 - Approval checks capacity inside a database transaction to prevent race conditions
 
-### Status Flow
+# Status Flow
 
-### Valid Status Transitions
+# Valid Status Transitions
 
 | From                 | To            | Who |
 | -------------------- | ------------- | --- |
@@ -132,9 +120,7 @@ The Appointment Booking module allows users to browse available time slots and b
 | approved → completed | Admin         |
 | approved → cancelled | User or Admin |
 
----
-
-## Installation
+# Installation
 
 1. Copy module to `modules/appointments/`
 2. Enable module from Modules UI
@@ -143,77 +129,65 @@ The Appointment Booking module allows users to browse available time slots and b
 
 No manual setup required beyond enabling the module.
 
----
+# Usage Guide
 
-## Usage Guide
+# For Users
 
-### For Users
-
-1. **Book an appointment:**
+1. Book an appointment:
    - Click "Book Appointment" in sidebar
    - Select an available time slot
    - Add optional notes
    - Click "Confirm Booking"
 
-2. **View appointments:**
+2. View appointments:
    - Click "My Appointments" in sidebar
    - See all bookings with status (pending, approved, completed)
 
-3. **Cancel appointment:**
+3. Cancel appointment:
    - Go to "My Appointments"
    - Click "Cancel" next to pending/approved booking
 
-### For Administrators
+# For Administrators
 
-1. **Create time slots:**
+1. Create time slots:
    - Click "Manage Slots" in sidebar
    - Click "New Slot"
    - Enter date, start time, end time, capacity
    - Save
 
-2. **Manage bookings:**
+2. Manage bookings:
    - Click "Manage Bookings" in sidebar
    - Filter by status or date
    - Approve, reject, or mark completed
 
-3. **View daily schedule:**
+3. View daily schedule:
    - Click "Daily Schedule" in sidebar
    - Navigate by date
    - See all slots and their bookings
 
----
-
-## Security
+# Security
 
 - CSRF protection on all POST/PUT/DELETE routes
 - Permission-based access control
 - SQL injection prevention via prepared statements
 - Output escaping with `htmlspecialchars()`
 
----
-
-## Dependencies
+# Dependencies
 
 - LNT Core v2.0.0 or higher
 - Users module (core)
 - Permissions module (core)
 - Components module (for UI)
 
----
-
-## Changelog
+# Changelog
 
 See [CHANGELOG.md](./CHANGELOG.md)
 
----
-
-## License
+# License
 
 Proprietary - Lebawi Net Trading PLC
 
----
-
-## Author
+# Author
 
 Lebawi Net Trading PLC - Intern Program
 Maintained by: agent_main

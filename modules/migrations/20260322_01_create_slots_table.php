@@ -1,8 +1,5 @@
 <?php
-/**
- * Migration: Create appointment slots table
- * Stores available time slots created by admins
- */
+
 return new class {
     public function up(\PDO $pdo): void
     {

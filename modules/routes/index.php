@@ -1,7 +1,6 @@
 <?php
-/**
- * Landing page - redirects based on user role
- */
+
+
 $router->get('/' . $moduleSlug, function () use ($auth, $moduleSlug) {
     if (!$auth->isLoggedIn()) {
         header('Location: /login');

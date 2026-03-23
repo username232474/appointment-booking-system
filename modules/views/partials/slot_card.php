@@ -1,11 +1,5 @@
 <?php
-/**
- * Slot Card Partial
- * Usage: require $modulePath . '/views/partials/slot-card.php';
- * Variables needed: 
- *   - $slot (array with slot data)
- *   - $mode (string: 'user' or 'admin')
- */
+
 
 $available = ($slot['capacity'] - ($slot['booked_count'] ?? 0));
 $isAvailable = $available > 0 && $slot['is_active'];

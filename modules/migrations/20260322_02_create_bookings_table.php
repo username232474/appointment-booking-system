@@ -1,8 +1,5 @@
 <?php
-/**
- * Migration: Create appointment bookings table
- * Stores user bookings for slots
- */
+
 return new class {
     public function up(\PDO $pdo): void
     {

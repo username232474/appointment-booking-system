@@ -1,11 +1,4 @@
-/**
- * Appointment Booking Module Styles
- * Custom styles for the appointment booking system
- */
 
-/* ============================================
-   Card Hover Effects
-============================================ */
 .slot-card {
     transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
@@ -15,9 +8,7 @@
     box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.02);
 }
 
-/* ============================================
-   Timeline View
-============================================ */
+
 .c2-timeline {
     position: relative;
     padding-left: 2rem;
@@ -50,9 +41,7 @@
     border: 2px solid white;
 }
 
-/* ============================================
-   Status Badge Enhancements
-============================================ */
+
 .c2-badge-pending {
     background-color: #f59e0b;
     color: white;
@@ -78,9 +67,7 @@
     color: white;
 }
 
-/* ============================================
-   Calendar/Schedule Grid
-============================================ */
+
 .schedule-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -94,9 +81,7 @@
     border-radius: 0.5rem;
 }
 
-/* ============================================
-   Booking Summary Cards
-============================================ */
+
 .booking-summary {
     background: linear-gradient(135deg, var(--c2-primary, #3b82f6) 0%, #2563eb 100%);
     color: white;
@@ -115,9 +100,7 @@
     font-weight: bold;
 }
 
-/* ============================================
-   Responsive Adjustments
-============================================ */
+
 @media (max-width: 640px) {
     /* Smaller font on mobile */
     .c2-table {
@@ -145,21 +128,19 @@
         padding: 0.2rem 0.4rem;
     }
     
-    /* Adjust grid for mobile */
+
     .schedule-grid {
         grid-template-columns: 1fr;
     }
     
-    /* Smaller buttons on mobile */
+  
     .c2-btn-sm {
         padding: 0.25rem 0.5rem;
         font-size: 0.7rem;
     }
 }
 
-/* ============================================
-   Print Styles (for schedule printing)
-============================================ */
+
 @media print {
     .c2-btn,
     .c2-card-header a,
@@ -180,9 +161,7 @@
     }
 }
 
-/* ============================================
-   Loading States
-============================================ */
+
 .loading {
     position: relative;
     opacity: 0.6;
@@ -209,9 +188,7 @@
     }
 }
 
-/* ============================================
-   Date Picker Enhancements
-============================================ */
+
 input[type="date"] {
     padding: 0.5rem;
     border: 1px solid var(--c2-border, #e5e7eb);
@@ -225,9 +202,7 @@ input[type="date"]:focus {
     ring: 2px solid var(--c2-primary, #3b82f6);
 }
 
-/* ============================================
-   Tooltips
-============================================ */
+
 [data-tooltip] {
     position: relative;
     cursor: help;
@@ -253,9 +228,7 @@ input[type="date"]:focus {
     display: block;
 }
 
-/* ============================================
-   Modal Styles (if using custom modals)
-============================================ */
+
 .c2-modal {
     position: fixed;
     top: 0;
@@ -279,9 +252,7 @@ input[type="date"]:focus {
     box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
 }
 
-/* ============================================
-   Empty State Improvements
-============================================ */
+
 .c2-empty-state {
     text-align: center;
     padding: 3rem;
