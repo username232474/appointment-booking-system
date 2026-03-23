@@ -1,10 +1,9 @@
 <?php
 /**
  * APPOINTMENT BOOKING SYSTEM - BOOTSTRAP
- * 
+  
  * This file is loaded when the module is enabled.
  * It sets up permissions, menu items, migrations, assets, and routes.
- * 
  * Variables passed from core:
  * @var \Lnt\Router $router         
  * @var array $menuItems              

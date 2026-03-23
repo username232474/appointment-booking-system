@@ -1,4 +1,17 @@
 <?php
+/**
+ * @var \Lnt\Router $router
+ * @var \Lnt\Auth $auth
+ * @var \PDO $pdo
+ * @var string $base
+ * @var string $modulePath
+ * @var string $moduleSlug
+ * @var string $csrfToken
+ * @var callable $validateCsrf
+ */
+
+// These variables are defined in bootstrap.php and available when this file is included
+// Linter warnings about "unassigned variables" are false positives
 
 $router->get('/' . $moduleSlug . '/admin/bookings', function () use ($auth, $pdo, $base, $modulePath, $moduleSlug) {
     if (!$auth->isLoggedIn() || !$auth->hasPermission($moduleSlug . '.approve')) {
