@@ -38,6 +38,7 @@ if (class_exists($permissionClass) && method_exists($permissionClass, 'registerM
         ],
         $moduleName  
     );
+}
 
 
 $menuItems[] = [
