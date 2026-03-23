@@ -1,0 +1,302 @@
+/* ============================================================
+   Appointment Booking Module – appointments.css
+   Uses C2 design tokens where available.
+   ============================================================ */
+
+/* ── Page layout ─────────────────────────────────────────── */
+.appt-page {
+    padding: 1.5rem;
+    max-width: 1200px;
+}
+
+.appt-page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.appt-page-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--c2-fg, #1a1a2e);
+    margin: 0;
+}
+
+/* ── Stats grid ──────────────────────────────────────────── */
+.appt-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1rem;
+}
+
+.appt-stat-card {
+    text-align: center;
+    padding: 1.25rem 1rem;
+}
+
+.appt-stat-value {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--c2-primary, #4f46e5);
+    line-height: 1;
+}
+
+.appt-stat-label {
+    font-size: 0.8rem;
+    color: var(--c2-muted, #6b7280);
+    margin-top: 0.35rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.appt-stat-pending  .appt-stat-value { color: #d97706; }
+.appt-stat-approved .appt-stat-value { color: #059669; }
+.appt-stat-completed .appt-stat-value { color: #2563eb; }
+
+/* ── Dashboard grid ──────────────────────────────────────── */
+.appt-dashboard-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+}
+
+@media (max-width: 768px) {
+    .appt-dashboard-grid { grid-template-columns: 1fr; }
+}
+
+.appt-quick-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+/* ── Status badges ───────────────────────────────────────── */
+.appt-badge {
+    display: inline-block;
+    padding: 0.2em 0.65em;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: capitalize;
+    white-space: nowrap;
+}
+
+.appt-badge-pending   { background: #fef3c7; color: #92400e; }
+.appt-badge-approved  { background: #d1fae5; color: #065f46; }
+.appt-badge-rejected  { background: #fee2e2; color: #991b1b; }
+.appt-badge-completed { background: #dbeafe; color: #1e40af; }
+.appt-badge-cancelled { background: #f3f4f6; color: #6b7280; }
+
+/* ── Filter form ─────────────────────────────────────────── */
+.appt-filter-form {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+}
+
+.appt-filter-label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--c2-fg, #374151);
+    white-space: nowrap;
+}
+
+.appt-select {
+    min-width: 130px;
+}
+
+/* ── Forms ───────────────────────────────────────────────── */
+.appt-form-card {
+    max-width: 600px;
+}
+
+.appt-form-group {
+    margin-bottom: 1.1rem;
+}
+
+.appt-form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+@media (max-width: 480px) {
+    .appt-form-row { grid-template-columns: 1fr; }
+}
+
+.appt-label {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 500;
+    margin-bottom: 0.35rem;
+    color: var(--c2-fg, #374151);
+}
+
+.appt-required {
+    color: #ef4444;
+}
+
+.appt-hint {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--c2-muted, #6b7280);
+    margin-top: 0.25rem;
+}
+
+.appt-input-sm {
+    max-width: 120px;
+}
+
+.appt-textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+.appt-checkbox-group {
+    display: flex;
+    align-items: center;
+}
+
+.appt-checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    cursor: pointer;
+}
+
+.appt-form-actions {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+}
+
+/* ── Inline forms (action buttons in tables) ─────────────── */
+.appt-inline-form {
+    display: inline;
+}
+
+.appt-actions {
+    display: flex;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+/* ── Slot booking summary ────────────────────────────────── */
+.appt-slot-summary {
+    background: var(--c2-surface-alt, #f9fafb);
+    border: 1px solid var(--c2-border, #e5e7eb);
+    border-radius: 0.5rem;
+    padding: 1rem 1.25rem;
+}
+
+.appt-slot-summary-row {
+    display: flex;
+    gap: 0.75rem;
+    padding: 0.3rem 0;
+}
+
+.appt-slot-summary-label {
+    font-weight: 600;
+    min-width: 100px;
+    color: var(--c2-muted, #6b7280);
+    font-size: 0.875rem;
+}
+
+.appt-slot-summary-value {
+    color: var(--c2-fg, #111827);
+    font-size: 0.875rem;
+}
+
+/* ── Availability indicator ──────────────────────────────── */
+.appt-availability {
+    font-size: 0.85rem;
+    color: #059669;
+    font-weight: 500;
+}
+
+/* ── Schedule view ───────────────────────────────────────── */
+.appt-schedule-card {
+    border-left: 4px solid var(--c2-primary, #4f46e5);
+}
+
+.appt-schedule-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.appt-schedule-time {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--c2-fg, #111827);
+}
+
+.appt-schedule-meta {
+    font-size: 0.85rem;
+    color: var(--c2-muted, #6b7280);
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+/* ── Pagination ──────────────────────────────────────────── */
+.appt-pagination {
+    display: flex;
+    gap: 0.35rem;
+    padding: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.appt-page-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2rem;
+    height: 2rem;
+    padding: 0 0.5rem;
+    border-radius: 0.375rem;
+    font-size: 0.875rem;
+    text-decoration: none;
+    border: 1px solid var(--c2-border, #e5e7eb);
+    color: var(--c2-fg, #374151);
+    background: var(--c2-surface, #fff);
+    transition: background 0.15s;
+}
+
+.appt-page-btn:hover {
+    background: var(--c2-surface-alt, #f3f4f6);
+}
+
+.appt-page-btn-active {
+    background: var(--c2-primary, #4f46e5);
+    color: #fff;
+    border-color: var(--c2-primary, #4f46e5);
+    cursor: default;
+}
+
+/* ── Utility ─────────────────────────────────────────────── */
+.appt-empty-state {
+    text-align: center;
+    color: var(--c2-muted, #6b7280);
+    padding: 2rem 1rem;
+}
+
+.appt-muted {
+    color: var(--c2-muted, #9ca3af);
+    font-size: 0.875rem;
+}
+
+.mb-3 { margin-bottom: 0.75rem; }
+.mb-4 { margin-bottom: 1rem; }
+.mt-2 { margin-top: 0.5rem; }
+.p-0  { padding: 0; }
+.p-3  { padding: 0.75rem; }
+.p-4  { padding: 1rem; }
