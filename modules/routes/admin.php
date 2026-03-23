@@ -49,3 +49,83 @@ $router->get('/' . $moduleSlug . '/admin/schedule', function () use ($auth, $pdo
     $content = ob_get_clean();
     require $base . '/core/views/layout-admin.php';
 });
+
+// Approve booking
+$router->post('/' . $moduleSlug . '/admin/bookings/(\d+)/approve', function ($bookingId) use ($auth, $pdo, $moduleSlug, $validateCsrf) {
+    if (!$auth->isLoggedIn() || !$auth->hasPermission($moduleSlug . '.approve')) {
+        http_response_code(403);
+        exit;
+    }
+
+    $validateCsrf();
+
+    $stmt = $pdo->prepare("
+        UPDATE lnt_appointment_bookings 
+        SET status = 'approved', approved_by_user_id = ?, approved_at = NOW(), updated_at = NOW()
+        WHERE id = ? AND status = 'pending'
+    ");
+    $stmt->execute([$auth->user()['id'], $bookingId]);
+
+    header('Location: /' . $moduleSlug . '/admin/bookings?success=' . urlencode('Booking approved'));
+    exit;
+});
+
+// Reject booking
+$router->post('/' . $moduleSlug . '/admin/bookings/(\d+)/reject', function ($bookingId) use ($auth, $pdo, $moduleSlug, $validateCsrf) {
+    if (!$auth->isLoggedIn() || !$auth->hasPermission($moduleSlug . '.approve')) {
+        http_response_code(403);
+        exit;
+    }
+
+    $validateCsrf();
+
+    $stmt = $pdo->prepare("
+        UPDATE lnt_appointment_bookings 
+        SET status = 'rejected', approved_by_user_id = ?, approved_at = NOW(), updated_at = NOW()
+        WHERE id = ? AND status = 'pending'
+    ");
+    $stmt->execute([$auth->user()['id'], $bookingId]);
+
+    header('Location: /' . $moduleSlug . '/admin/bookings?success=' . urlencode('Booking rejected'));
+    exit;
+});
+
+// Mark booking as completed
+$router->post('/' . $moduleSlug . '/admin/bookings/(\d+)/complete', function ($bookingId) use ($auth, $pdo, $moduleSlug, $validateCsrf) {
+    if (!$auth->isLoggedIn() || !$auth->hasPermission($moduleSlug . '.mark_completed')) {
+        http_response_code(403);
+        exit;
+    }
+
+    $validateCsrf();
+
+    $stmt = $pdo->prepare("
+        UPDATE lnt_appointment_bookings 
+        SET status = 'completed', completed_at = NOW(), updated_at = NOW()
+        WHERE id = ? AND status = 'approved'
+    ");
+    $stmt->execute([$bookingId]);
+
+    header('Location: /' . $moduleSlug . '/admin/bookings?success=' . urlencode('Booking marked as completed'));
+    exit;
+});
+
+// Cancel booking (admin)
+$router->post('/' . $moduleSlug . '/admin/bookings/(\d+)/cancel', function ($bookingId) use ($auth, $pdo, $moduleSlug, $validateCsrf) {
+    if (!$auth->isLoggedIn() || !$auth->hasPermission($moduleSlug . '.approve')) {
+        http_response_code(403);
+        exit;
+    }
+
+    $validateCsrf();
+
+    $stmt = $pdo->prepare("
+        UPDATE lnt_appointment_bookings 
+        SET status = 'cancelled', updated_at = NOW()
+        WHERE id = ?
+    ");
+    $stmt->execute([$bookingId]);
+
+    header('Location: /' . $moduleSlug . '/admin/bookings?success=' . urlencode('Booking cancelled'));
+    exit;
+});

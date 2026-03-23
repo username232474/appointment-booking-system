@@ -47,22 +47,28 @@
                                 <td><?= htmlspecialchars($booking['note'] ?? '', ENT_QUOTES, 'UTF-8') ?></td>
                                 <td>
                                     <?php if ($booking['status'] == 'pending'): ?>
-                                        <form method="POST" action="/<?= $moduleSlug ?>/admin/approve/<?= $booking['id'] ?>" class="d-inline">
+                                        <form method="POST" action="/<?= $moduleSlug ?>/admin/bookings/<?= $booking['id'] ?>/approve" class="d-inline">
                                             <input type="hidden" name="csrf_token" 
                                                    value="<?= htmlspecialchars($csrfToken ?? '', ENT_QUOTES, 'UTF-8') ?>">
                                             <button type="submit" class="c2-btn c2-btn-sm c2-btn-success">Approve</button>
                                         </form>
                                         
-                                        <form method="POST" action="/<?= $moduleSlug ?>/admin/reject/<?= $booking['id'] ?>" class="d-inline">
+                                        <form method="POST" action="/<?= $moduleSlug ?>/admin/bookings/<?= $booking['id'] ?>/reject" class="d-inline">
                                             <input type="hidden" name="csrf_token" 
                                                    value="<?= htmlspecialchars($csrfToken ?? '', ENT_QUOTES, 'UTF-8') ?>">
                                             <button type="submit" class="c2-btn c2-btn-sm c2-btn-danger">Reject</button>
                                         </form>
                                     <?php elseif ($booking['status'] == 'approved'): ?>
-                                        <form method="POST" action="/<?= $moduleSlug ?>/admin/complete/<?= $booking['id'] ?>" class="d-inline">
+                                        <form method="POST" action="/<?= $moduleSlug ?>/admin/bookings/<?= $booking['id'] ?>/complete" class="d-inline">
                                             <input type="hidden" name="csrf_token" 
                                                    value="<?= htmlspecialchars($csrfToken ?? '', ENT_QUOTES, 'UTF-8') ?>">
                                             <button type="submit" class="c2-btn c2-btn-sm c2-btn-info">Complete</button>
+                                        </form>
+                                        
+                                        <form method="POST" action="/<?= $moduleSlug ?>/admin/bookings/<?= $booking['id'] ?>/cancel" class="d-inline">
+                                            <input type="hidden" name="csrf_token" 
+                                                   value="<?= htmlspecialchars($csrfToken ?? '', ENT_QUOTES, 'UTF-8') ?>">
+                                            <button type="submit" class="c2-btn c2-btn-sm c2-btn-warning">Cancel</button>
                                         </form>
                                     <?php endif; ?>
                                 </td>
