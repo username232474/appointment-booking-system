@@ -20,21 +20,24 @@
  */
 
 
-\Lnt\Core\PermissionRegistry::registerModulePermissions(
-    $moduleSlug,  // 'appointments'
-    [
-        'appointments.view',        
-        'appointments.book',         
-        'appointments.cancel',        
-        
-        
-        'appointments.manage_slots',    
-        'appointments.approve',         
-        'appointments.mark_completed',  
-        'appointments.view_schedule',   
-    ],
-    $moduleName  
-);
+// Permission registration (safe to call even if class doesn't exist)
+if (class_exists('\Lnt\Core\PermissionRegistry') && method_exists('\Lnt\Core\PermissionRegistry', 'registerModulePermissions')) {
+    \Lnt\Core\PermissionRegistry::registerModulePermissions(
+        $moduleSlug,  // 'appointments'
+        [
+            'appointments.view',        
+            'appointments.book',         
+            'appointments.cancel',        
+            
+            
+            'appointments.manage_slots',    
+            'appointments.approve',         
+            'appointments.mark_completed',  
+            'appointments.view_schedule',   
+        ],
+        $moduleName  
+    );
+}
 
 
 $menuItems[] = [
@@ -101,10 +104,12 @@ if ($runMigrations && $pdo instanceof \PDO) {
         
         if (is_file($runnerPath)) {
             require_once $runnerPath;
-            $result = run_extension_migrations($pdo, $modulePath);
-            
-            if ($result['ok']) {
-                @file_put_contents($migrationsSentinel, $moduleVersion);
+            if (function_exists('run_extension_migrations')) {
+                $result = run_extension_migrations($pdo, $modulePath);
+                
+                if ($result['ok']) {
+                    @file_put_contents($migrationsSentinel, $moduleVersion);
+                }
             }
         }
     } catch (\Throwable $e) {
