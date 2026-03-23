@@ -21,8 +21,9 @@
 
 
 // Permission registration (safe to call even if class doesn't exist)
-if (class_exists('\Lnt\Core\PermissionRegistry') && method_exists('\Lnt\Core\PermissionRegistry', 'registerModulePermissions')) {
-    \Lnt\Core\PermissionRegistry::registerModulePermissions(
+$permissionClass = '\Lnt\Core\PermissionRegistry';
+if (class_exists($permissionClass) && method_exists($permissionClass, 'registerModulePermissions')) {
+    call_user_func([$permissionClass, 'registerModulePermissions'],
         $moduleSlug,  // 'appointments'
         [
             'appointments.view',        
@@ -37,7 +38,6 @@ if (class_exists('\Lnt\Core\PermissionRegistry') && method_exists('\Lnt\Core\Per
         ],
         $moduleName  
     );
-}
 
 
 $menuItems[] = [
@@ -105,7 +105,7 @@ if ($runMigrations && $pdo instanceof \PDO) {
         if (is_file($runnerPath)) {
             require_once $runnerPath;
             if (function_exists('run_extension_migrations')) {
-                $result = run_extension_migrations($pdo, $modulePath);
+                $result = call_user_func('run_extension_migrations', $pdo, $modulePath);
                 
                 if ($result['ok']) {
                     @file_put_contents($migrationsSentinel, $moduleVersion);
