@@ -1,8 +1,0 @@
-{
-  "name": "Appointment Booking System",
-  "slug": "appointments",
-  "version": "1.0.0",
-  "min_core_version": "2.0.0",
-  "description": "Allows users to book appointment slots and administrators to manage availability and approvals.",
-  "v2_ready": true
-}
