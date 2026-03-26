@@ -1,20 +1,16 @@
 # Appointment Booking System
 
-**Module slug:** `appointments`  
-**Version:** 1.0.0  
-**Min core version:** 2.0.0
+Module slug: `appointments`  
+Version: 1.0.0  
+Min core version: 2.0.0
 
----
-
-## Overview
+# Overview
 
 The Appointment Booking System allows users to browse available time slots and book appointments. Administrators manage slot availability and handle booking approvals. This module follows LNT Framework v2 standards with CSRF protection, permission-based access, and responsive UI.
 
----
+# Features
 
-## Features
-
-### User Features
+# User Features
 
 - Register new account
 - Login / Logout
@@ -23,7 +19,7 @@ The Appointment Booking System allows users to browse available time slots and b
 - View personal booking history with status
 - Cancel own pending or approved bookings
 
-### Admin Features
+# Admin Features
 
 - Create, edit, and delete time slots
 - Approve or reject booking requests
@@ -31,9 +27,7 @@ The Appointment Booking System allows users to browse available time slots and b
 - View daily schedule with bookings
 - Filter bookings by status and date
 
----
-
-## Permissions
+# Permissions
 
 | Permission                    | Description                           |
 | ----------------------------- | ------------------------------------- |
@@ -45,11 +39,9 @@ The Appointment Booking System allows users to browse available time slots and b
 | `appointments.mark_completed` | Mark appointments as completed        |
 | `appointments.view_schedule`  | View daily schedule                   |
 
----
+# Routes
 
-## Routes
-
-### User Routes
+# User Routes
 
 | Method | Path                               | Description               |
 | ------ | ---------------------------------- | ------------------------- |
@@ -65,7 +57,7 @@ The Appointment Booking System allows users to browse available time slots and b
 | POST   | `/?page=my_appointments`           | Cancel booking            |
 | GET    | `/?page=logout`                    | Logout                    |
 
-### Admin Routes
+# Admin Routes
 
 | Method | Path                           | Description             |
 | ------ | ------------------------------ | ----------------------- |
@@ -77,11 +69,9 @@ The Appointment Booking System allows users to browse available time slots and b
 | POST   | `/?page=admin_bookings`        | Approve/Reject/Complete |
 | GET    | `/?page=admin_schedule`        | Daily schedule view     |
 
----
+# Database Tables
 
-## Database Tables
-
-### lnt_appointment_slots
+# lnt_appointment_slots
 
 | Column             | Type       | Description                      |
 | ------------------ | ---------- | -------------------------------- |
@@ -95,7 +85,7 @@ The Appointment Booking System allows users to browse available time slots and b
 | created_at         | DATETIME   | Creation timestamp               |
 | updated_at         | DATETIME   | Last update timestamp            |
 
-### lnt_appointment_bookings
+# lnt_appointment_bookings
 
 | Column              | Type        | Description                                   |
 | ------------------- | ----------- | --------------------------------------------- |
@@ -110,9 +100,7 @@ The Appointment Booking System allows users to browse available time slots and b
 | created_at          | DATETIME    | Creation timestamp                            |
 | updated_at          | DATETIME    | Last update timestamp                         |
 
----
-
-## Business Rules
+# Business Rules
 
 - `start_time` must be less than `end_time` for every slot
 - Slot availability = `capacity - count(pending + approved bookings)`
@@ -125,9 +113,7 @@ The Appointment Booking System allows users to browse available time slots and b
   - `approved → completed` (admin)
   - `approved → cancelled` (user or admin)
 
----
-
-## Installation
+# Installation
 
 1. Copy module folder to `modules/appointments/`
 2. Ensure database `lnt_framework` exists
@@ -137,11 +123,9 @@ The Appointment Booking System allows users to browse available time slots and b
 
 No manual setup required beyond enabling the module.
 
----
+# Testing
 
-## Testing
-
-### Test Accounts
+# Test Accounts
 
 | Username | Password | Role          |
 | -------- | -------- | ------------- |
@@ -150,7 +134,7 @@ No manual setup required beyond enabling the module.
 
 Or register your own account.
 
-### Test Flow
+# Test Flow
 
 1. Login as admin → Create time slots
 2. Login as user → Book a slot
@@ -158,9 +142,7 @@ Or register your own account.
 4. Login as user → View approved status
 5. Login as admin → Mark as completed
 
----
-
-## File Structure
+# File Structure
 
 modules/appointments/
 ├── module.json
@@ -202,9 +184,7 @@ modules/appointments/
 └── js/
 └── appointments.js
 
----
-
-## Security
+# Security
 
 - CSRF protection on all forms
 - Permission-based access control
@@ -212,23 +192,24 @@ modules/appointments/
 - SQL injection prevention via prepared statements
 - Output escaping with `htmlspecialchars()`
 
----
-
-## Dependencies
+# Dependencies
 
 - LNT Core v2.0.0 or higher
 - MySQL database
 - PHP 7.4+
 
----
+## 📚 Documentation
 
-## Author
+- [Installation Guide](./docs/INSTALLATION.md)
+- [User Guide](./docs/USER_GUIDE.md)
+- [Admin Guide](./docs/ADMIN_GUIDE.md)
+- [Deployment Guide](./docs/DEPLOYMENT.md)
+
+# Author
 
 Lebawi Net Trading PLC - Intern Program  
 Maintained by: Intern Project 2
 
----
-
-## License
+# License
 
 Proprietary - Lebawi Net Trading PLC
