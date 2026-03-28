@@ -198,13 +198,6 @@ modules/appointments/
 - MySQL database
 - PHP 7.4+
 
-## 📚 Documentation
-
-- [Installation Guide](./docs/INSTALLATION.md)
-- [User Guide](./docs/USER_GUIDE.md)
-- [Admin Guide](./docs/ADMIN_GUIDE.md)
-- [Deployment Guide](./docs/DEPLOYMENT.md)
-
 # Author
 
 Lebawi Net Trading PLC - Intern Program  
