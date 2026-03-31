@@ -1,14 +1,13 @@
 <?php
-if (!$isLoggedIn) {
-    header('Location: ?module=appointments&page=login');
-    exit;
-}
+requireLogin($isLoggedIn);
 
+// Handle cancel request
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['cancel_booking'])) {
-    $token = $_POST['csrf_token'] ?? '';
-    if ($token !== $csrfToken) die('CSRF validation failed');
+    validateCsrf($_POST['csrf_token'] ?? '');
     
-    $bookingId = $_POST['booking_id'];
+    $bookingId = (int)$_POST['booking_id'];
+    
+    // Security: Check user_id to ensure users can only cancel their own bookings
     $stmt = $pdo->prepare("UPDATE lnt_appointment_bookings SET status = 'cancelled', updated_at = NOW() WHERE id = ? AND user_id = ? AND status IN ('pending', 'approved')");
     $stmt->execute([$bookingId, $_SESSION['user_id']]);
     
@@ -16,6 +15,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['cancel_booking'])) {
     exit;
 }
 
+// Get user's bookings
 $stmt = $pdo->prepare("
     SELECT b.*, s.slot_date, s.start_time, s.end_time
     FROM lnt_appointment_bookings b

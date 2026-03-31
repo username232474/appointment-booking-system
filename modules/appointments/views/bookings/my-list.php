@@ -10,14 +10,15 @@
         <div class="table-responsive">
             <table style="width: 100%;">
                 <thead>
-                    <tr><th>Date</th><th>Time</th><th>Status</th><th>Notes</th><th></th>                </thead>
+                    <tr><th>Date</th><th>Time</th><th>Status</th><th>Notes</th><th>Actions</th></tr>
+                </thead>
                 <tbody>
                     <?php foreach ($bookings as $booking): ?>
                     <tr>
-                        <td><?= date('M j, Y', strtotime($booking['slot_date'])) ?>                      
-                        <td><?= substr($booking['start_time'], 0, 5) ?> - <?= substr($booking['end_time'], 0, 5) ?>                      
-                        <td><span class="status-badge status-<?= $booking['status'] ?>"><?= ucfirst($booking['status']) ?></span>                      
-                        <td><?= htmlspecialchars($booking['note'] ?? '-') ?>                      
+                        <td><?= date('M j, Y', strtotime($booking['slot_date'])) ?></td>
+                        <td><?= substr($booking['start_time'], 0, 5) ?> - <?= substr($booking['end_time'], 0, 5) ?></td>
+                        <td><span class="status-badge status-<?= $booking['status'] ?>"><?= ucfirst($booking['status']) ?></span></td>
+                        <td><?= htmlspecialchars($booking['note'] ?? '-') ?></td>
                         <td>
                             <?php if (in_array($booking['status'], ['pending', 'approved'])): ?>
                                 <form method="POST" style="display:inline;">
@@ -26,9 +27,11 @@
                                     <button type="submit" name="cancel_booking" class="btn btn-sm btn-danger" onclick="return confirm('Cancel this appointment?')">Cancel</button>
                                 </form>
                             <?php endif; ?>
-                        
+                        </td>
+                    </tr>
                     <?php endforeach; ?>
                 </tbody>
+            </table>
         </div>
     <?php endif; ?>
     <div class="mt-4"><a href="?module=appointments&page=home" class="btn btn-secondary">Back to Home</a></div>

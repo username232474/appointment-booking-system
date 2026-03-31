@@ -1,10 +1,7 @@
 <?php
-if (!$isLoggedIn) {
-    header('Location: ?module=appointments&page=login');
-    exit;
-}
+requireLogin($isLoggedIn);
 
-$slotId = $_GET['slot_id'] ?? 0;
+$slotId = (int)($_GET['slot_id'] ?? 0);
 
 // Check slot availability (counts pending AND approved)
 $stmt = $pdo->prepare("
@@ -25,10 +22,9 @@ if (!$slot || $slot['booked_count'] >= $slot['capacity']) {
 
 // Handle form submission
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $token = $_POST['csrf_token'] ?? '';
-    if ($token !== $csrfToken) die('CSRF validation failed');
+    validateCsrf($_POST['csrf_token'] ?? '');
     
-    // Final check to prevent race condition
+    // Race condition check - prevent double booking
     $checkStmt = $pdo->prepare("
         SELECT COUNT(*) FROM lnt_appointment_bookings 
         WHERE slot_id = ? AND status IN ('pending', 'approved')

@@ -1,28 +1,15 @@
 <?php
-/**
- * Admin Slots Management
- * Handles create, edit, and delete time slots with duplicate/overlap prevention
- */
-
-// Make sure global variables are available
-global $pdo, $isLoggedIn, $isAdmin, $csrfToken, $modulePath, $moduleSlug;
-
-if (!$isLoggedIn || !$isAdmin) {
-    header('Location: ?module=appointments&page=login');
-    exit;
-}
+requireAdmin($isLoggedIn, $isAdmin);
 
 // ============================================
 // HANDLE DELETE SLOT
 // ============================================
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete_slot'])) {
-    $token = $_POST['csrf_token'] ?? '';
-    if ($token !== $csrfToken) {
-        die('CSRF validation failed');
-    }
+    validateCsrf($_POST['csrf_token'] ?? '');
     
     $slotId = (int)$_POST['slot_id'];
     
+    // Delete related bookings first to avoid foreign key constraint error
     $stmt = $pdo->prepare("DELETE FROM lnt_appointment_bookings WHERE slot_id = ?");
     $stmt->execute([$slotId]);
     
@@ -34,29 +21,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete_slot'])) {
 }
 
 // ============================================
-// HANDLE CREATE SLOT (with database constraint)
+// HANDLE CREATE SLOT
 // ============================================
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['create_slot'])) {
-    $token = $_POST['csrf_token'] ?? '';
-    if ($token !== $csrfToken) {
-        die('CSRF validation failed');
-    }
+    validateCsrf($_POST['csrf_token'] ?? '');
     
     $slot_date = $_POST['slot_date'] ?? '';
     $start_time = $_POST['start_time'] ?? '';
     $end_time = $_POST['end_time'] ?? '';
     $capacity = (int)($_POST['capacity'] ?? 1);
     
-    if (empty($slot_date)) {
-        header('Location: ?module=appointments&page=admin_slots&error=Date is required');
-        exit;
-    }
-    if (empty($start_time)) {
-        header('Location: ?module=appointments&page=admin_slots&error=Start time is required');
-        exit;
-    }
-    if (empty($end_time)) {
-        header('Location: ?module=appointments&page=admin_slots&error=End time is required');
+    if (empty($slot_date) || empty($start_time) || empty($end_time)) {
+        header('Location: ?module=appointments&page=admin_slots&error=All fields are required');
         exit;
     }
     if ($start_time >= $end_time) {
@@ -79,20 +55,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['create_slot'])) {
         if ($e->errorInfo[1] == 1062) {
             header('Location: ?module=appointments&page=admin_slots&error=A slot with this exact date and time already exists');
         } else {
-            header('Location: ?module=appointments&page=admin_slots&error=Database error: ' . urlencode($e->getMessage()));
+            header('Location: ?module=appointments&page=admin_slots&error=Database error');
         }
         exit;
     }
 }
 
 // ============================================
-// HANDLE EDIT SLOT (UPDATE)
+// HANDLE UPDATE SLOT
 // ============================================
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_slot'])) {
-    $token = $_POST['csrf_token'] ?? '';
-    if ($token !== $csrfToken) {
-        die('CSRF validation failed');
-    }
+    validateCsrf($_POST['csrf_token'] ?? '');
     
     $slotId = (int)$_POST['slot_id'];
     $slot_date = $_POST['slot_date'] ?? '';
@@ -125,10 +98,29 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_slot'])) {
         if ($e->errorInfo[1] == 1062) {
             header('Location: ?module=appointments&page=admin_slots&error=A slot with this exact date and time already exists');
         } else {
-            header('Location: ?module=appointments&page=admin_slots&error=Database error: ' . urlencode($e->getMessage()));
+            header('Location: ?module=appointments&page=admin_slots&error=Database error');
         }
         exit;
     }
+}
+
+// ============================================
+// HANDLE EDIT SLOT (GET request - shows edit form)
+// ============================================
+if (isset($_GET['edit'])) {
+    $slotId = (int)$_GET['edit'];
+    
+    $stmt = $pdo->prepare("SELECT * FROM lnt_appointment_slots WHERE id = ?");
+    $stmt->execute([$slotId]);
+    $editSlot = $stmt->fetch(PDO::FETCH_ASSOC);
+    
+    if (!$editSlot) {
+        header('Location: ?module=appointments&page=admin_slots&error=Slot not found');
+        exit;
+    }
+    
+    require $modulePath . '/views/slots/edit-form.php';
+    exit;
 }
 
 // ============================================

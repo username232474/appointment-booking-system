@@ -22,6 +22,7 @@ if (isset($_GET['error'])): ?>
         <form method="GET" style="display: flex; gap: 1rem; flex-wrap: wrap; align-items: flex-end;">
             <input type="hidden" name="module" value="appointments">
             <input type="hidden" name="page" value="admin_bookings">
+            <input type="hidden" name="page_num" value="1">
             
             <div>
                 <label style="display: block; margin-bottom: 0.25rem;">Filter by Status</label>
@@ -88,8 +89,8 @@ if (isset($_GET['error'])): ?>
                                 <small style="color: #6b7280;"><?= htmlspecialchars($booking['username']) ?></small>
                             </td>
                             <td style="padding: 0.75rem;">
-                                Capacity: <?= $booking['capacity'] ?><br>
-                                Approved: <?= $booking['approved_count'] ?>
+                                Capacity: <?= htmlspecialchars($booking['capacity']) ?><br>
+                                Approved: <?= htmlspecialchars($booking['approved_count']) ?>
                                 <?php if ($isFull): ?>
                                     <span style="background: #ef4444; color: white; padding: 0.2rem 0.4rem; border-radius: 9999px; font-size: 0.7rem; display: inline-block; margin-top: 0.25rem;">Full</span>
                                 <?php endif; ?>
@@ -138,6 +139,25 @@ if (isset($_GET['error'])): ?>
                 </tbody>
             </table>
         </div>
+    <?php endif; ?>
+    
+    <!-- Pagination -->
+    <?php if ($totalPages > 1): ?>
+    <div style="margin-top: 1.5rem; display: flex; justify-content: center; align-items: center; gap: 1rem;">
+        <?php if ($page > 1): ?>
+            <a href="?module=appointments&page=admin_bookings&status=<?= urlencode($statusFilter) ?>&date=<?= urlencode($dateFilter) ?>&page_num=<?= $page - 1 ?>" 
+               style="background: #e5e7eb; color: #374151; padding: 0.5rem 1rem; text-decoration: none; border-radius: 0.375rem;">Previous</a>
+        <?php endif; ?>
+        
+        <span style="color: #6b7280;">
+            Page <?= $page ?> of <?= $totalPages ?> (<?= $totalBookings ?> total bookings)
+        </span>
+        
+        <?php if ($page < $totalPages): ?>
+            <a href="?module=appointments&page=admin_bookings&status=<?= urlencode($statusFilter) ?>&date=<?= urlencode($dateFilter) ?>&page_num=<?= $page + 1 ?>" 
+               style="background: #e5e7eb; color: #374151; padding: 0.5rem 1rem; text-decoration: none; border-radius: 0.375rem;">Next</a>
+        <?php endif; ?>
+    </div>
     <?php endif; ?>
     
     <div style="margin-top: 1.5rem;">

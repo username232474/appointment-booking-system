@@ -1,8 +1,5 @@
 <?php
-if (!$isLoggedIn) {
-    header('Location: ?module=appointments&page=login');
-    exit;
-}
+requireLogin($isLoggedIn);
 
 // Get available slots (counts pending AND approved)
 $stmt = $pdo->prepare("

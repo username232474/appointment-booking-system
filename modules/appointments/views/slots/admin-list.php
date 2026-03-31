@@ -5,28 +5,28 @@
 
 // Success message - Slot created
 if (isset($_GET['created'])): ?>
-    <div class="alert-success" style="background: #d1fae5; color: #065f46; padding: 1rem 1rem; border-radius: 0.5rem; margin-bottom: 1rem; border-left: 4px solid #10b981;">
+    <div class="alert-success">
         <strong>✓ Success!</strong> Slot created successfully!
     </div>
 <?php endif; ?>
 
 // Success message - Slot updated
 <?php if (isset($_GET['updated'])): ?>
-    <div class="alert-success" style="background: #d1fae5; color: #065f46; padding: 1rem 1rem; border-radius: 0.5rem; margin-bottom: 1rem; border-left: 4px solid #10b981;">
+    <div class="alert-success">
         <strong>✓ Success!</strong> Slot updated successfully!
     </div>
 <?php endif; ?>
 
 // Success message - Slot deleted
 <?php if (isset($_GET['deleted'])): ?>
-    <div class="alert-success" style="background: #d1fae5; color: #065f46; padding: 1rem 1rem; border-radius: 0.5rem; margin-bottom: 1rem; border-left: 4px solid #10b981;">
+    <div class="alert-success">
         <strong>✓ Success!</strong> Slot deleted successfully!
     </div>
 <?php endif; ?>
 
 // ERROR MESSAGE - This is what you need for duplicate slots
 <?php if (isset($_GET['error'])): ?>
-    <div class="alert-error" style="background: #fee2e2; color: #991b1b; padding: 1rem 1rem; border-radius: 0.5rem; margin-bottom: 1rem; border-left: 4px solid #ef4444;">
+    <div class="alert-error">
         <strong>⚠ Cannot Create Slot</strong><br>
         <?= htmlspecialchars($_GET['error']) ?>
     </div>
@@ -34,7 +34,7 @@ if (isset($_GET['created'])): ?>
 
 // Warning message - Slot deactivated
 <?php if (isset($_GET['warning'])): ?>
-    <div class="alert-warning" style="background: #fef3c7; color: #92400e; padding: 1rem 1rem; border-radius: 0.5rem; margin-bottom: 1rem; border-left: 4px solid #f59e0b;">
+    <div class="alert-warning">
         <strong>⚠ Warning</strong><br>
         <?= htmlspecialchars($_GET['warning']) ?>
     </div>
